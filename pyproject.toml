@@ -1,0 +1,11 @@
+[project]
+name = "logrot-cli"
+version = "0.1.0"
+description = "Size-based rotation for nginx access logs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ondrej D." }]
+license = { text = "MIT" }
+
+[project.scripts]
+logrot = "logrot.cli:main"
