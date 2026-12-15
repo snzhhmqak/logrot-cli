@@ -41,6 +41,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--keep", type=non_negative_int, default=DEFAULT_KEEP, help="gzipped archives to keep (default: 7)")
     parser.add_argument("--pattern", default=DEFAULT_PATTERN, help="glob for candidates (default: *.log)")
     parser.add_argument("--dry-run", action="store_true", help="print planned rotations without touching files")
+    parser.add_argument("--quiet", action="store_true", help="print nothing unless a rotation fails")
     return parser
 
 
@@ -50,6 +51,8 @@ def run(args: argparse.Namespace) -> int:
     except RotationError as exc:
         print(f"logrot: {exc}", file=sys.stderr)
         return 2
+    if args.quiet:
+        return 0
     if not rotations:
         print("nothing to rotate")
         return 0

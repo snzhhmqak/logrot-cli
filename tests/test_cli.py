@@ -21,6 +21,7 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(args.max_bytes, 10485760)
         self.assertEqual(args.pattern, "*.log")
         self.assertFalse(args.dry_run)
+        self.assertFalse(args.quiet)
 
     def test_zero_max_bytes_is_rejected(self):
         with self.assertRaises(SystemExit):
@@ -58,3 +59,12 @@ class MainTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("access.log -> access.log.", stdout.getvalue())
             self.assertIn(".gz", stdout.getvalue())
+
+    def test_quiet_suppresses_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_log(tmp, size=4096)
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                code = main(["--dir", tmp, "--max-bytes", "1024", "--quiet"])
+            self.assertEqual(code, 0)
+            self.assertEqual(stdout.getvalue(), "")
